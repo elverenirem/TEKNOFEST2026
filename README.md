@@ -68,7 +68,7 @@ Talep tahmini tamamlandıktan sonra elde edilen tahminler doğrudan optimizasyon
 
 ---
 
-# Talep Tahmini
+## Talep Tahmini
 
 Talep tahmini aşamasında LightGBM regresyon modeli kullanılmıştır.
 
@@ -85,6 +85,8 @@ Model oluşturulurken aşağıdaki özelliklerden yararlanılmıştır.
 - 7 günlük hareketli standart sapma
 
 Transfer merkezleri Label Encoding yöntemi ile sayısal hale dönüştürülmüştür.
+
+Model, **1 Ocak–30 Nisan 2026** tarihleri arasındaki veriler ile eğitilmiş, **1–10 Mayıs 2026** tarihleri arasındaki veriler üzerinde doğrulanmıştır.
 
 11–17 Mayıs tarihleri arasındaki tahminler recursive forecasting yaklaşımı ile üretilmiştir. Böylece her gün elde edilen tahminler bir sonraki günün gecikmeli değişkenlerinin hesaplanmasında kullanılmıştır.
 
@@ -210,20 +212,23 @@ Bu proje kapsamında oluşturulan talep tahminleri `Tahminlenen_Talep.xlsx`, ara
 
 ---
 
-# Sonuçlar
+## Sonuçlar
 
 | Ölçüt | Değer |
 |-------|-------:|
+| Eğitim Dönemi | 1 Ocak–30 Nisan 2026 |
+| Validasyon Dönemi | 1–10 Mayıs 2026 |
 | Tahmin Dönemi | 11–17 Mayıs 2026 |
 | Tahmin Modeli | LightGBM |
 | RMSE | 5606.09 |
 | MAE | 3741.15 |
-| WMAPE | 30.84% |
+| WMAPE | %30.84 |
 | Optimizasyon | PuLP + CBC Solver |
 | Mesafe Hesabı | Haversine |
-| Toplam Operasyon Maliyeti | **11.257.559,08 TL** |
+| Toplam Operasyon Maliyeti | 11.257.559,08 TL |
 
-**Not:** Veri setinde çok düşük hacimli (5–100 desi) transferler bulunduğundan MAPE metriği aşırı duyarlılık göstermektedir. Bu nedenle operasyonel performans değerlendirmesinde WMAPE daha temsil edici bir metrik olarak raporlanmıştır.
+> **Not:** Veri setinde çok düşük hacimli (5–100 desi) transferler bulunduğundan klasik MAPE metriği aşırı duyarlılık göstermektedir. Bu nedenle operasyonel performans değerlendirmesinde WMAPE daha temsil edici bir metrik olarak raporlanmıştır.
+
 
 ---
 
