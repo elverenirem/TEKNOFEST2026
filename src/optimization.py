@@ -269,6 +269,12 @@ def optimize_spot_vehicles(
 
     # Çöz
     prob.solve(pulp.PULP_CBC_CMD(msg=0))
+    status = pulp.LpStatus[prob.status]
+
+    print(f"Solver Status : {status}")
+
+    if status != "Optimal":
+        print("Uyarı: Optimal çözüm bulunamadı.")    
 
     # Sonuçları topla
     result = []

@@ -54,7 +54,6 @@ def main():
     print("\n==============================")
     print("✅ PROJE TAMAMLANDI")
     print("==============================")
-
     print(f"Toplam Maliyet : {result['TotalCost']:,.2f} TL")
 
 
